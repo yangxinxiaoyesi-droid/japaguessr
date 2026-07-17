@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Street Guess Japan</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section id="pano" aria-label="Street View"></section>
+
+    <aside class="hud top-left">
+      <div class="logo">Solo Street Guess Japan</div>
+      <div class="round-info">
+        <span id="roundText">Round 1 / 5</span>
+        <span id="scoreText">Score 0</span>
+        <span id="bestScoreText">Best 0</span>
+      </div>
+    </aside>
+
+    <aside class="hud top-right">
+      <button id="newGameBtn" type="button">New Game</button>
+    </aside>
+
+    <section id="startPanel" class="start-panel">
+      <div class="start-card">
+        <p class="eyebrow">Japan Only</p>
+        <h1>Solo Street Guess</h1>
+        <p class="lead">Street Viewを見て、日本のどこかを推理するソロ用ゲームです。</p>
+        <div class="rules">
+          <div><strong>5</strong><span>Rounds</span></div>
+          <div><strong>5000</strong><span>Max / Round</span></div>
+          <div><strong>JP</strong><span>Area</span></div>
+        </div>
+        <button id="startGameBtn" type="button" class="large-btn">ゲーム開始</button>
+      </div>
+    </section>
+
+    <section id="guessPanel" class="guess-panel hidden">
+      <div class="panel-header">
+        <strong>日本国内の予想地点をクリック</strong>
+        <span id="guessStatus">未選択</span>
+      </div>
+      <div id="guessMap" aria-label="Guess map"></div>
+      <div class="actions">
+        <button id="submitGuessBtn" type="button" disabled>回答する</button>
+      </div>
+    </section>
+
+    <section id="roundResultPanel" class="modal hidden" aria-live="polite">
+      <div class="result-card">
+        <div class="result-head">
+          <p class="eyebrow" id="roundResultEyebrow">Round Result</p>
+          <h2 id="resultTitle">結果</h2>
+          <div id="gradeBadge" class="grade-badge">A</div>
+        </div>
+        <p id="resultText"></p>
+        <div class="score-row">
+          <div><span>距離</span><strong id="distanceText">0 km</strong></div>
+          <div><span>獲得点</span><strong id="roundScoreText">0</strong></div>
+          <div><span>合計</span><strong id="totalScoreText">0</strong></div>
+        </div>
+        <div id="resultMap"></div>
+        <div class="result-actions">
+          <button id="nextRoundBtn" type="button">次のラウンド</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finalResultPanel" class="modal hidden" aria-live="polite">
+      <div class="final-card">
+        <p class="eyebrow">Final Result</p>
+        <h2 id="finalTitle">ゲーム終了</h2>
+        <div id="finalRank" class="final-rank">A</div>
+        <p id="finalMessage" class="lead"></p>
+        <div class="final-score">
+          <span>Final Score</span>
+          <strong id="finalScoreText">0</strong>
+          <small id="finalBestText">Best 0</small>
+        </div>
+        <div id="roundHistory" class="round-history"></div>
+        <div class="result-actions">
+          <button id="playAgainBtn" type="button">もう一度遊ぶ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Street View を読み込み中...</p>
+    </section>
+  </main>
+</body>
+</html>

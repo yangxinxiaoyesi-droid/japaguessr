@@ -1,0 +1,191 @@
+:root {
+  --bg: #0f172a;
+  --panel: rgba(15, 23, 42, 0.9);
+  --panel-strong: rgba(15, 23, 42, 0.98);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #22c55e;
+  --accent-dark: #16a34a;
+  --gold: #facc15;
+  --red: #ef4444;
+  --blue: #38bdf8;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+html, body, .app-shell { width: 100%; height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+#pano { position: absolute; inset: 0; }
+
+.hud {
+  position: absolute;
+  z-index: 10;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+.top-left { top: 16px; left: 16px; min-width: 280px; }
+.top-right { top: 16px; right: 16px; }
+.logo { font-weight: 900; letter-spacing: 0.02em; margin-bottom: 7px; }
+.round-info { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); }
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #052e16;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); background: var(--accent-dark); color: #fff; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.large-btn { padding: 14px 28px; font-size: 18px; }
+
+.start-panel {
+  position: absolute;
+  z-index: 25;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(34, 197, 94, 0.18), rgba(2, 6, 23, 0.78));
+  padding: 20px;
+}
+.start-card, .final-card {
+  width: min(620px, 94vw);
+  background: var(--panel-strong);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow);
+  border-radius: 30px;
+  padding: 34px;
+  text-align: center;
+}
+.start-card h1, .final-card h2 { margin: 4px 0 10px; font-size: clamp(34px, 7vw, 58px); }
+.eyebrow { margin: 0; color: var(--accent); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+.lead { color: var(--muted); line-height: 1.7; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+.rules div, .score-row div, .history-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 14px;
+}
+.rules strong { display: block; font-size: 25px; color: var(--gold); }
+.rules span { font-size: 12px; color: var(--muted); }
+
+.guess-panel {
+  position: absolute;
+  z-index: 10;
+  right: 18px;
+  bottom: 18px;
+  width: min(430px, calc(100vw - 36px));
+  height: min(370px, 48vh);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+}
+.panel-header { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+#guessStatus { color: var(--muted); white-space: nowrap; }
+#guessMap, #resultMap { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+.actions, .result-actions { display: flex; justify-content: flex-end; }
+
+.modal {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.68);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.result-card {
+  width: min(820px, 96vw);
+  height: min(710px, 94vh);
+  background: var(--panel-strong);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 14px;
+}
+.result-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+.result-head h2 { margin: 0; font-size: 34px; }
+.grade-badge, .final-rank {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #fb923c);
+  color: #422006;
+  font-weight: 1000;
+  font-size: 34px;
+  box-shadow: 0 10px 30px rgba(250, 204, 21, 0.24);
+}
+.result-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+.score-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.score-row span { display: block; color: var(--muted); font-size: 12px; }
+.score-row strong { display: block; margin-top: 4px; font-size: 22px; }
+
+.final-rank { width: 130px; height: 130px; margin: 14px auto; font-size: 58px; }
+.final-score { margin: 18px auto; padding: 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.08); }
+.final-score span, .final-score small { display: block; color: var(--muted); }
+.final-score strong { display: block; font-size: clamp(42px, 10vw, 72px); color: var(--gold); }
+.round-history { display: grid; gap: 8px; margin: 16px 0 22px; text-align: left; }
+.history-item { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; }
+.history-item strong { color: var(--gold); }
+.history-item span { color: var(--muted); font-size: 13px; }
+
+.loading {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.86);
+  text-align: center;
+}
+.spinner {
+  width: 54px;
+  height: 54px;
+  border: 5px solid rgba(255,255,255,0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { max-width: 560px; padding: 24px; }
+.error h1 { margin: 0 0 10px; }
+.error p { color: var(--muted); line-height: 1.7; }
+
+@media (max-width: 720px) {
+  .top-left { left: 10px; top: 10px; min-width: 210px; }
+  .top-right { right: 10px; top: 10px; }
+  .guess-panel { right: 10px; bottom: 10px; width: calc(100vw - 20px); height: 42vh; }
+  .round-info { flex-direction: column; gap: 3px; }
+  .score-row, .rules { grid-template-columns: 1fr; }
+  .history-item { grid-template-columns: 1fr; }
+  .result-card { height: 94vh; overflow: auto; }
+}
+
+.hidden { display: none !important; }
